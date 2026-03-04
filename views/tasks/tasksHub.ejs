@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Taask Hub</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1> Task Hub</h1>
+    <p>
+        <a href="/tasks/create">Create New Task</a>
+        <a href="/tasks">View All Task</a>
+        <a href="/">Back to Home</a>
+    </p>
+
+    <% if (tasks && tasks.length > 0) { %>
+        <h2>All The Tasks</h2>
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+            <% tasks.forEach(task => { %>
+                <tr>
+                    <td><%= task.title %></td>
+                    <td><%= task.description %></td> 
+                    <td class="actions">
+                        <a href="/tasks/<%= task._id %>">View</a>
+                        <a href="/tasks/<%= task._id %>/edit">Edit</a>
+                        <form action="/tasks/<%= task._id %>?_method=DELETE" method="POST">
+                            <button type="submit">Delete</button>
+                        </form>
+                       
+                    </td>
+                </tr>
+           <% }) %>
+        </table>
+    <% } else { %>
+        <p>No tasks was found. Go and <a href="/tasks/create">Create One</a>!</p>
+   <% } %>
+
+</body>
+</html>

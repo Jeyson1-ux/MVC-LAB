@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body> 
+<h1>Tasks</h1>
+<a href="/tasks/create"> Create new Task</a>
+
+<% if (message) { %>
+    <p style='color:green;'><%= message %></p>
+<% } %>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Actions</th>
+    </tr>
+    <% tasks.forEach(task => { %>
+        <tr>
+            <td><%= task._id %></td>
+            <td><%= task.title %></td>
+            <td><%= task.description %></td>
+            <td>
+                <a href="/tasks/<%= task._id %>">View</a>
+                <a href="/tasks/<%= task._id %>/edit">Edit</a>     
+                <form  action="/tasks/<%= task._id %>?_method=DELETE" method="post" style="display: inline;">
+                    <button type="submit">Delete</button>
+                </form>  
+            </td>
+        </tr>
+   <% }) %>
+</table>
+<a href="/">Back Home</a>
+</body>
+</html>

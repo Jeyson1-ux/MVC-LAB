@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>THE FRIDAY PAGE</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>TODAY IS <%= date %></h1>
+    <% if (isFriday) { %>
+        <h2> ITS FRIDAY! TIME TO HAVE FUN!</h2>
+        <p>Friday plan: Pizza, Football, Party, Music, DANCE!</p>
+        
+    <% } else { %>
+        <p> HAHAHA, not friday yet my friend, keep on working! 20 Pushups</p>
+    <% } %>
+
+    <hr>
+    <form method="get" action="/friday">
+        <label> Test a date (YYYY-MM-DD):</label>
+        <input type="text" name="date">
+        <button type="submit">Check</button>
+    </form>
+    <a href="/">Back Home</a>
+</body>
+</html>

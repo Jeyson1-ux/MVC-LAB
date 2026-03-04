@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body> 
+    <h1><%= task.title %></h1>
+    <a class="read"> Task Overlook!</a>
+    <p><strong>ID:</strong> <%= task._id %></p><p><%= task.description %></p>
+    <a href="/tasks/<%= task._id %>/edit">Cancel and View</a>
+    <a href="/tasks">Back to List</a>
+    <!-- mongodb använder ObjectID inte nummer id, använder inte nummer -->
+</body>
+</html>
